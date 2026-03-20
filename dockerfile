@@ -1,8 +1,8 @@
 # docker build --no-cache -t store-api:latest .
 # docker run -d -p 6310:9090 --name store-app-api store-api:latest
 
-# Базовый образ .NET 9
-FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build-env
+# Базовый образ .NET 10
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build-env
 WORKDIR /app
 
 # Копирование проекта и восстановление зависимостей
@@ -17,7 +17,7 @@ WORKDIR /app
 RUN dotnet publish -c Release -o out
 
 # Финальный образ
-FROM mcr.microsoft.com/dotnet/aspnet:9.0 
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 COPY --from=build-env /app/out .
 WORKDIR /app
